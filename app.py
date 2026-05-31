@@ -16,284 +16,101 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ----------------- THEME SELECTION & STYLING -----------------
-# We put theme selection in the sidebar early so we can apply styles dynamically
+# ----------------- SIDEBAR HEADER -----------------
 with st.sidebar:
     st.image("https://img.icons8.com/nolan/96/artificial-intelligence.png", width=64)
     st.markdown("### ByteFlow AI")
     st.markdown("Generative AI Data Copilot")
     st.write("---")
-    
-    st.markdown("### 🎨 Visual Theme")
-    theme_choice = st.radio("Choose App Theme", ["Dark Mode", "Light Mode"], index=0, horizontal=True)
-    st.write("---")
 
-if theme_choice == "Dark Mode":
-    st.markdown("""
-        <style>
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-        
-        /* Global font styles */
-        html, body, [class*="css"], .stApp {
-            font-family: 'Outfit', sans-serif !important;
-        }
-        
-        /* Title styling */
-        .app-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            background: linear-gradient(135deg, #FF4B4B, #833AB4, #1F85DE);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-size: 2.8rem;
-            margin-bottom: 0.2rem;
-            letter-spacing: -0.5px;
-        }
-        
-        .app-subtitle {
-            font-size: 1.1rem;
-            color: #7c7c7c;
-            margin-bottom: 2rem;
-            font-weight: 400;
-        }
-        
-        /* Modern card blocks */
-        .metric-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 1.25rem;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
-            margin-bottom: 1rem;
-            transition: transform 0.2s ease, border 0.2s ease;
-        }
-        .metric-card:hover {
-            transform: translateY(-2px);
-            border: 1px solid rgba(255, 75, 75, 0.4);
-        }
-        .metric-title {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #888888;
-            margin-bottom: 0.25rem;
-        }
-        .metric-value {
-            font-size: 1.6rem;
-            font-weight: 600;
-            color: #f0f2f6;
-        }
-        
-        /* Code execution logs layout */
-        .console-header {
-            background: #1e1e1e;
-            border-top-left-radius: 8px;
-            border-top-right-radius: 8px;
-            padding: 6px 12px;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #a8a8a8;
-            border: 1px solid #333;
-            border-bottom: none;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        
-        .console-indicator {
-            height: 10px;
-            width: 10px;
-            border-radius: 50%;
-            display: inline-block;
-        }
-        .console-indicator.success { background-color: #28a745; }
-        .console-indicator.error { background-color: #dc3545; }
-        
-        /* Form input styling */
-        .stTextInput>div>div>input {
-            background-color: rgba(255, 255, 255, 0.03) !important;
-            border: 1px solid rgba(255, 255, 255, 0.1) !important;
-            border-radius: 10px !important;
-            font-size: 1.1rem !important;
-            padding: 12px 16px !important;
-            color: #ffffff !important;
-            transition: all 0.3s ease !important;
-        }
-        .stTextInput>div>div>input:focus {
-            border-color: #FF4B4B !important;
-            box-shadow: 0 0 10px rgba(255, 75, 75, 0.2) !important;
-        }
-        
-        /* Clickable query badge styling */
-        .suggestion-badge {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 6px 14px;
-            margin: 4px;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .suggestion-badge:hover {
-            background: rgba(255, 75, 75, 0.1);
-            border-color: rgba(255, 75, 75, 0.3);
-            transform: translateY(-1px);
-        }
-        </style>
-    """, unsafe_allow_html=True)
+# ----------------- ADAPTIVE STYLING -----------------
+# Inject premium custom CSS that integrates seamlessly with Streamlit's default light/dark themes
+st.markdown("""
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
     
-    # Set up matplotlib style for Dark theme
-    plt.style.use('dark_background')
-    sns.set_theme(style="darkgrid", palette="muted")
-    plt.rcParams.update({
-        'figure.facecolor': '#0e1117',
-        'axes.facecolor': '#161b22',
-        'font.family': 'sans-serif',
-        'grid.color': '#21262d',
-        'text.color': '#c9d1d9',
-        'axes.labelcolor': '#c9d1d9',
-        'xtick.color': '#8b949e',
-        'ytick.color': '#8b949e'
-    })
-else:
-    # Beautiful premium LIGHT theme styles
-    st.markdown("""
-        <style>
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-        
-        /* Global font styles */
-        html, body, [class*="css"], .stApp {
-            font-family: 'Outfit', sans-serif !important;
-            background-color: #f8f9fa !important;
-            color: #1f2937 !important;
-        }
-        
-        /* Title styling */
-        .app-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            background: linear-gradient(135deg, #FF4B4B, #E52D27, #B31217);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-size: 2.8rem;
-            margin-bottom: 0.2rem;
-            letter-spacing: -0.5px;
-        }
-        
-        .app-subtitle {
-            font-size: 1.1rem;
-            color: #4b5563;
-            margin-bottom: 2rem;
-            font-weight: 400;
-        }
-        
-        /* Modern card blocks */
-        .metric-card {
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 1.25rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            margin-bottom: 1rem;
-            transition: transform 0.2s ease, border 0.2s ease;
-        }
-        .metric-card:hover {
-            transform: translateY(-2px);
-            border: 1px solid rgba(255, 75, 75, 0.5);
-        }
-        .metric-title {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: #6b7280;
-            margin-bottom: 0.25rem;
-        }
-        .metric-value {
-            font-size: 1.6rem;
-            font-weight: 600;
-            color: #111827;
-        }
-        
-        /* Code execution logs layout */
-        .console-header {
-            background: #f3f4f6;
-            border-top-left-radius: 8px;
-            border-top-right-radius: 8px;
-            padding: 6px 12px;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #374151;
-            border: 1px solid #d1d5db;
-            border-bottom: none;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        
-        .console-indicator {
-            height: 10px;
-            width: 10px;
-            border-radius: 50%;
-            display: inline-block;
-        }
-        .console-indicator.success { background-color: #10b981; }
-        .console-indicator.error { background-color: #ef4444; }
-        
-        /* Form input styling */
-        .stTextInput>div>div>input {
-            background-color: #ffffff !important;
-            border: 1px solid #d1d5db !important;
-            border-radius: 10px !important;
-            font-size: 1.1rem !important;
-            padding: 12px 16px !important;
-            color: #111827 !important;
-            transition: all 0.3s ease !important;
-        }
-        .stTextInput>div>div>input:focus {
-            border-color: #FF4B4B !important;
-            box-shadow: 0 0 10px rgba(255, 75, 75, 0.15) !important;
-        }
-        
-        /* Clickable query badge styling */
-        .suggestion-badge {
-            display: inline-block;
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 20px;
-            padding: 6px 14px;
-            margin: 4px;
-            font-size: 0.85rem;
-            color: #374151;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .suggestion-badge:hover {
-            background: rgba(255, 75, 75, 0.08);
-            border-color: rgba(255, 75, 75, 0.4);
-            transform: translateY(-1px);
-        }
-        </style>
-    """, unsafe_allow_html=True)
+    /* Global typography */
+    html, body, [class*="css"], .stApp {
+        font-family: 'Outfit', sans-serif !important;
+    }
     
-    # Set up matplotlib style for Light theme
-    plt.style.use('default')
-    sns.set_theme(style="whitegrid", palette="muted")
-    plt.rcParams.update({
-        'figure.facecolor': '#ffffff',
-        'axes.facecolor': '#f9fafb',
-        'font.family': 'sans-serif',
-        'grid.color': '#e5e7eb',
-        'text.color': '#111827',
-        'axes.labelcolor': '#111827',
-        'xtick.color': '#4b5563',
-        'ytick.color': '#4b5563'
-    })
+    /* Premium title styling with dynamic gradient */
+    .app-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        background: linear-gradient(135deg, #FF4B4B, #833AB4, #1F85DE);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-size: 2.8rem;
+        margin-bottom: 0.2rem;
+        letter-spacing: -0.5px;
+    }
+    
+    .app-subtitle {
+        font-size: 1.1rem;
+        color: #888888;
+        margin-bottom: 2rem;
+        font-weight: 400;
+    }
+    
+    /* Glassmorphic metric cards that work under both Light and Dark modes */
+    .metric-card {
+        background: rgba(127, 127, 127, 0.08);
+        border: 1px solid rgba(127, 127, 127, 0.15);
+        border-radius: 12px;
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+        transition: transform 0.2s ease, border 0.2s ease;
+    }
+    .metric-card:hover {
+        transform: translateY(-2px);
+        border: 1px solid rgba(255, 75, 75, 0.4);
+    }
+    .metric-title {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #888888;
+        margin-bottom: 0.25rem;
+    }
+    .metric-value {
+        font-size: 1.6rem;
+        font-weight: 600;
+    }
+    
+    /* Console indicators */
+    .console-indicator {
+        height: 10px;
+        width: 10px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+    .console-indicator.success { background-color: #28a745; }
+    .console-indicator.error { background-color: #dc3545; }
+    
+    /* Suggestion badges styling */
+    .suggestion-badge {
+        display: inline-block;
+        background: rgba(127, 127, 127, 0.08);
+        border: 1px solid rgba(127, 127, 127, 0.15);
+        border-radius: 20px;
+        padding: 6px 14px;
+        margin: 4px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .suggestion-badge:hover {
+        background: rgba(255, 75, 75, 0.1);
+        border-color: rgba(255, 75, 75, 0.3);
+        transform: translateY(-1px);
+    }
+    </style>
+""", unsafe_allow_html=True)
+
+# Default style for plots - simple clean seaborn style (allows Streamlit to auto-theme the charts)
+sns.set_theme(style="whitegrid")
+
 
 from data_profiler import profile_dataframe
 from llm_handler import generate_pandas_code
