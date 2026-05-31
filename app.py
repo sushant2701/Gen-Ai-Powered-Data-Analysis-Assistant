@@ -359,10 +359,10 @@ if df is not None:
 else:
     # Beautiful welcome page state - using neutral card backgrounds for light/dark theme compatibility
     st.markdown(f"""
-    <div style="text-align: center; padding: 3rem 1.5rem; background: {"rgba(255, 255, 255, 0.02)" if theme_choice == "Dark Mode" else "rgba(0, 0, 0, 0.02)"}; border-radius: 16px; border: 1px dashed {"rgba(255, 255, 255, 0.1)" if theme_choice == "Dark Mode" else "rgba(0, 0, 0, 0.1)"};">
+    <div style="text-align: center; padding: 3rem 1.5rem; background: rgba(127, 127, 127, 0.05); border-radius: 16px; border: 1px dashed rgba(127, 127, 127, 0.25);">
         <img src="https://img.icons8.com/nolan/96/database.png" style="margin-bottom: 1.5rem;" />
-        <h2 style="color: {"#ffffff" if theme_choice == "Dark Mode" else "#111827"};">Welcome to the ByteFlow AI Data Copilot</h2>
-        <p style="color: {"#888888" if theme_choice == "Dark Mode" else "#4b5563"}; font-size: 1.1rem; max-width: 600px; margin: 0 auto 2rem auto;">
+        <h2>Welcome to the ByteFlow AI Data Copilot</h2>
+        <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto 2rem auto; opacity: 0.85;">
             Auto-profile columns, examine data shapes, analyze distributions, and query metrics in real-time.
             Upload a CSV in the sidebar to kickstart your analysis workspace!
         </p>
