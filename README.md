@@ -36,25 +36,7 @@ https://gen-ai-powered-data-analysis-assistant-dgjgbhxbw6hliwhcorymc7.streamlit.
 - Generative AI
 - LLMs
 - Prompt Engineering
-
----
-
-## 📷 Screenshots
-
-### Home Page
-
-(Add Screenshot)
-
-### Dataset Upload
-
-(Add Screenshot)
-
-### Analysis Results
-
-(Add Screenshot)
-
----
-
+- 
 ## 🎯 Problem Statement
 
 Traditional data analysis requires SQL knowledge and technical expertise.
